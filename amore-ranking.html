@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Amore FIFA Ranking 🌍</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #00b4db, #0083b0);
+      color: white;
+      text-align: center;
+      padding: 30px;
+    }
+
+    h1 {
+      margin-bottom: 15px;
+    }
+
+    table {
+      margin: 0 auto;
+      border-collapse: collapse;
+      width: 80%;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid white;
+      padding: 10px;
+    }
+
+    th {
+      background-color: rgba(255,255,255,0.2);
+    }
+
+    tr:hover {
+      background-color: rgba(255,255,255,0.15);
+    }
+
+    input {
+      border: none;
+      border-radius: 5px;
+      padding: 5px;
+      text-align: center;
+      width: 90%;
+    }
+
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1em;
+      color: white;
+      background-color: #ff6f61;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #ff3d2e;
+    }
+
+    .form-container {
+      margin-top: 25px;
+      background: rgba(255,255,255,0.1);
+      padding: 15px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+
+    .form-container input {
+      margin: 5px;
+      width: 130px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🏆 Amore FIFA World Ranking</h1>
+
+  <table id="ranking">
+    <tr>
+      <th>Posisi</th>
+      <th>Negara</th>
+      <th>Poin</th>
+    </tr>
+    <tr><td>1</td><td>Argentina 🇦🇷</td><td><input type="number" value="1850"></td></tr>
+    <tr><td>2</td><td>Brasil 🇧🇷</td><td><input type="number" value="1835"></td></tr>
+    <tr><td>3</td><td>Perancis 🇫🇷</td><td><input type="number" value="1820"></td></tr>
+    <tr><td>4</td><td>Indonesia 🇮🇩</td><td><input type="number" value="1790"></td></tr>
+    <tr><td>5</td><td>Jepang 🇯🇵</td><td><input type="number" value="1760"></td></tr>
+  </table>
+
+  <button onclick="updateRanking()">🔄 Update Ranking</button>
+
+  <div class="form-container">
+    <h3>➕ Tambah Negara Baru</h3>
+    <input type="text" id="namaNegara" placeholder="Nama Negara">
+    <input type="number" id="poinNegara" placeholder="Poin">
+    <button onclick="tambahNegara()">Tambah</button>
+  </div>
+
+  <script>
+    function updateRanking() {
+      const table = document.getElementById('ranking');
+      let data = [];
+
+      // Ambil data dari tabel
+      for (let i = 1; i < table.rows.length; i++) {
+        const negara = table.rows[i].cells[1].innerText;
+        const poin = parseInt(table.rows[i].cells[2].querySelector('input').value);
+        data.push({ negara, poin });
+      }
+
+      // Urutkan dari poin tertinggi
+      data.sort((a, b) => b.poin - a.poin);
+
+      // Tampilkan ulang
+      for (let i = 1; i < table.rows.length; i++) {
+        table.rows[i].cells[0].innerText = i;
+        table.rows[i].cells[1].innerText = data[i-1].negara;
+        table.rows[i].cells[2].querySelector('input').value = data[i-1].poin;
+      }
+    }
+
+    function tambahNegara() {
+      const nama = document.getElementById("namaNegara").value.trim();
+      const poin = parseInt(document.getElementById("poinNegara").value);
+
+      if (!nama || isNaN(poin)) {
+        alert("Isi nama negara dan poin dengan benar!");
+        return;
+      }
+
+      const table = document.getElementById("ranking");
+      const row = table.insertRow(-1);
+      const posisi = row.insertCell(0);
+      const negara = row.insertCell(1);
+      const poinCell = row.insertCell(2);
+
+      posisi.innerText = "-";
+      negara.innerText = nama;
+      poinCell.innerHTML = `<input type="number" value="${poin}">`;
+
+      document.getElementById("namaNegara").value = "";
+      document.getElementById("poinNegara").value = "";
+
+      updateRanking();
+    }
+  </script>
+</body>
+</html>
